@@ -1,11 +1,13 @@
-# QA & Acceptance Report — MedPass
+# Informe de QA y aceptación — MedPass
 
-> Estado: pendiente de ejecución y firma de pruebas de aceptación sobre la versión candidata/final. Este informe distingue las funciones descritas en el repositorio de los resultados que deben comprobarse.
+> **Estado general: evaluación en curso.** Este informe separa los hallazgos comprobados mediante revisión del repositorio de las pruebas que todavía requieren ejecutar la aplicación. No se declaran pruebas aprobadas sin evidencia de ejecución.
 
 ## 1. Objetivo
-Registrar pruebas funcionales y técnicas, comparar resultados esperados y obtenidos, documentar defectos y establecer limitaciones antes de publicar la versión estable.
+
+Documentar la revisión de calidad de MedPass, registrar los casos que deben ejecutarse, identificar bloqueos y establecer las condiciones necesarias para proponer una versión estable.
 
 ## 2. Alcance
+
 - Inicio de sesión y control de acceso por roles.
 - Registro y consulta de pacientes.
 - Registro, consulta, modificación, reprogramación y cancelación de citas.
@@ -14,105 +16,141 @@ Registrar pruebas funcionales y técnicas, comparar resultados esperados y obten
 - Consulta y gestión de historiales clínicos.
 - Integridad de datos y transacciones SQL.
 - Instalación y ejecución en otro equipo.
+- Compilación, respaldo y restauración.
 
-## 3. Entorno de pruebas
+## 3. Estado de la revisión
 
-| Elemento | Valor verificado |
+Se revisaron los documentos y archivos disponibles en el repositorio. Esta revisión permite identificar configuración y riesgos documentados, pero no sustituye la ejecución de pruebas funcionales.
+
+| Indicador | Estado |
+|---|---:|
+| Casos de prueba definidos | 19 |
+| Aprobados con evidencia | 0 |
+| Fallidos comprobados | 0 |
+| Pendientes de ejecución | 18 |
+| Bloqueados | 1 |
+
+**Importante:** “Pendiente” no significa que la función haya fallado; significa que todavía no hay evidencia suficiente para declarar su resultado. “Bloqueado” indica que existe una condición que impide completar la prueba en el entorno previsto.
+
+## 4. Entorno de pruebas
+
+| Elemento | Información disponible |
 |---|---|
-| Versión / tag probado | Pendiente |
-| Commit probado | Pendiente |
-| Sistema operativo | Pendiente |
-| .NET Framework | 4.7.2 objetivo; confirmar runtime instalado |
-| SQL Server | Pendiente |
-| Base de datos | BD_ReservasMedicas |
-| Equipo | Pendiente |
-| Responsable y fecha | Pendiente |
+| Versión candidata | `v1.0.0-rc.1` |
+| Repositorio | `rdizzFn/PR2-2026-MEDPASS` |
+| Sistema operativo | Windows; versión exacta por registrar |
+| Framework objetivo | .NET Framework 4.7.2 |
+| Motor de base de datos | SQL Server |
+| Base de datos | `BD_ReservasMedicas` |
+| Equipo de pruebas | Pendiente de registrar |
+| Responsable y fecha de ejecución | Pendiente |
 
-Utilizar datos ficticios. No incluir datos reales de pacientes.
+Utilizar exclusivamente datos ficticios. No incluir datos reales de pacientes en capturas, registros ni evidencias.
 
-## 4. Casos de prueba
+## 5. Casos de prueba
 
-Convención: P = pendiente; A = aprobado con evidencia; F = fallido; B = bloqueado.
+Convención: **P** = pendiente de ejecución; **A** = aprobado con evidencia; **F** = fallido con evidencia; **B** = bloqueado.
 
-| ID | Caso | Resultado esperado | Resultado obtenido | Estado |
+| ID | Caso | Resultado esperado | Resultado / observación actual | Estado |
 |---|---|---|---|---|
-| QA-01 | Abrir aplicación | Pantalla inicial sin excepción | Pendiente | P |
-| QA-02 | Inicio de sesión válido | Abre el módulo autorizado | Pendiente | P |
-| QA-03 | Contraseña incorrecta | Rechaza acceso sin revelar información sensible | Pendiente | P |
-| QA-04 | Acceso por roles | Cada rol accede solo a opciones autorizadas | Pendiente | P |
-| QA-05 | Registrar paciente válido | Guarda y permite consultar | Pendiente | P |
-| QA-06 | Formulario incompleto | Valida y no guarda datos inválidos | Pendiente | P |
-| QA-07 | Cita con médico disponible | Registra y refleja la cita | Pendiente | P |
-| QA-08 | Cita en horario no disponible | Impide la reserva incompatible | Pendiente | P |
-| QA-09 | Cita duplicada | Evita duplicación según reglas del sistema | Pendiente | P |
-| QA-10 | Reprogramar cita | Actualiza fecha/hora consistentemente | Pendiente | P |
-| QA-11 | Cancelar cita | Cambia estado y conserva trazabilidad | Pendiente | P |
-| QA-12 | Registrar pago | Guarda relación y estado correctos | Pendiente | P |
-| QA-13 | Error en cita/pago | Evita escrituras parciales mediante transacción | Pendiente | P |
-| QA-14 | Consultar historial autorizado | Muestra información permitida | Pendiente | P |
-| QA-15 | Consultar historial sin permiso | Deniega acceso | Pendiente | P |
-| QA-16 | Ejecutar en otro equipo | Abre y conecta con configuración documentada | Pendiente | P |
-| QA-17 | Pérdida de conexión SQL | Informa error sin exponer datos sensibles | Pendiente | P |
-| QA-18 | Compilar Release | Compilación correcta | Pendiente | P |
-| QA-19 | Restaurar respaldo | Datos recuperados consistentes | Pendiente | P |
+| QA-01 | Abrir aplicación | Pantalla inicial sin excepción | Sin evidencia de ejecución registrada | P |
+| QA-02 | Inicio de sesión válido | Abre el módulo autorizado | Sin evidencia de ejecución registrada | P |
+| QA-03 | Contraseña incorrecta | Rechaza el acceso sin revelar información sensible | Sin evidencia de ejecución registrada | P |
+| QA-04 | Acceso por roles | Cada rol accede solo a opciones autorizadas | Sin evidencia de ejecución registrada | P |
+| QA-05 | Registrar paciente válido | Guarda y permite consultar | Sin evidencia de ejecución registrada | P |
+| QA-06 | Formulario incompleto | Valida y no guarda datos inválidos | Sin evidencia de ejecución registrada | P |
+| QA-07 | Cita con médico disponible | Registra y refleja la cita | Sin evidencia de ejecución registrada | P |
+| QA-08 | Cita en horario no disponible | Impide una reserva incompatible | Sin evidencia de ejecución registrada | P |
+| QA-09 | Cita duplicada | Evita duplicación según las reglas del sistema | Sin evidencia de ejecución registrada | P |
+| QA-10 | Reprogramar cita | Actualiza fecha y hora consistentemente | Sin evidencia de ejecución registrada | P |
+| QA-11 | Cancelar cita | Cambia el estado y conserva trazabilidad | Sin evidencia de ejecución registrada | P |
+| QA-12 | Registrar pago | Guarda la relación y el estado correctos | Sin evidencia de ejecución registrada | P |
+| QA-13 | Error en cita o pago | Evita escrituras parciales mediante transacción | Sin evidencia de ejecución registrada | P |
+| QA-14 | Consultar historial autorizado | Muestra la información permitida | Sin evidencia de ejecución registrada | P |
+| QA-15 | Consultar historial sin permiso | Deniega el acceso | Sin evidencia de ejecución registrada | P |
+| QA-16 | Ejecutar en otro equipo | Abre y conecta con la configuración documentada | **Bloqueado:** la conexión identificada en `src/ConexionBD.cs` apunta al servidor local `DESKTOP-V08UIA0`; no se ha acreditado una configuración portable ni una prueba en otro equipo | B |
+| QA-17 | Pérdida de conexión SQL | Informa el error sin exponer datos sensibles | Sin evidencia de ejecución registrada | P |
+| QA-18 | Compilar versión Release | Compilación correcta | Sin evidencia de ejecución registrada para esta versión | P |
+| QA-19 | Restaurar respaldo | Datos recuperados consistentes | Sin evidencia de ejecución registrada | P |
 
-## 5. Procedimiento
-1. Preparar entorno y datos ficticios.
-2. Registrar versión y commit exactos.
-3. Ejecutar los pasos del caso.
-4. Anotar el resultado real.
-5. Adjuntar captura o evidencia técnica sin datos sensibles.
-6. Marcar A, F o B y explicar desviaciones.
-7. Si falla, registrar un Issue y enlazarlo.
-8. Repetir la prueba después de corregir el defecto.
+## 6. Hallazgos de revisión documental
 
-## 6. Registro de defectos
+| ID | Hallazgo | Impacto / acción recomendada |
+|---|---|---|
+| H-01 | La cadena de conexión documentada en `src/ConexionBD.cs` utiliza el nombre de un equipo concreto (`DESKTOP-V08UIA0`). | Configurar la conexión mediante un mecanismo externo o documentar cómo adaptarla al servidor de cada instalación. |
+| H-02 | No se adjuntaron evidencias de ejecución para los 19 casos. | Incorporar capturas o registros de pruebas cuando se ejecuten. |
+| H-03 | El informe no cuenta todavía con una aceptación final firmada. | Completar la evaluación y registrar la aprobación del equipo cuando corresponda. |
+
+Estos hallazgos proceden de la revisión documental del repositorio. No deben interpretarse como resultados de pruebas ejecutadas.
+
+## 7. Procedimiento para completar las pruebas
+
+1. Preparar el entorno y utilizar datos ficticios.
+2. Registrar la versión, el commit, el sistema operativo y el equipo utilizados.
+3. Ejecutar cada caso y comparar el resultado con el esperado.
+4. Guardar una captura o evidencia técnica sin datos sensibles.
+5. Marcar **A**, **F** o **B**, según el resultado real.
+6. Si se detecta un defecto, registrar o actualizar un Issue.
+7. Después de corregirlo, repetir la prueba afectada y guardar la nueva evidencia.
+
+Para reducir el esfuerzo inicial, se recomienda comenzar por un conjunto mínimo de pruebas esenciales: apertura de la aplicación, inicio de sesión válido e inválido, registro de paciente, registro de cita y compilación Release. El resto de los casos debe mantenerse pendiente hasta su ejecución.
+
+## 8. Registro de defectos
 
 | Issue | Descripción | Severidad | Estado | Commit de corrección |
 |---|---|---|---|---|
-| Pendiente | Completar durante pruebas | Pendiente | Pendiente | Pendiente |
+| #1 | Realizar pruebas de los módulos del sistema | Por determinar tras las pruebas | Abierto | Pendiente |
+| #2 | Probar el módulo de pacientes | Por determinar tras las pruebas | Abierto | Pendiente |
 
-No marcar defectos como corregidos sin repetir la prueba afectada.
+No marcar defectos como corregidos ni cerrar Issues sin comprobar la corrección.
 
-## 7. Limitaciones y riesgos conocidos
-La Engineering Review identifica aspectos que requieren seguimiento:
+## 9. Riesgos y limitaciones
+
+Los siguientes aspectos requieren seguimiento y validación:
+
 - Verificación completa de operaciones CRUD.
-- Centralización de cadenas de conexión.
-- Eliminación de dependencias de nombres de equipos locales.
-- Hash y salt para contraseñas.
+- Centralización de cadenas de conexión y eliminación de dependencias de nombres de equipos locales.
+- Revisión del almacenamiento de contraseñas, incluyendo hash y salt.
 - Refuerzo de autorización por roles.
-- Prevención de citas duplicadas mediante restricciones y transacciones.
+- Prevención de citas duplicadas mediante validaciones, restricciones y transacciones.
 - Respaldos y pruebas de restauración.
 - Auditoría de operaciones.
 - Protección de datos personales y clínicos.
 - Pruebas con múltiples usuarios.
+- Validación de instalación y ejecución en un equipo distinto al de desarrollo.
 
-La cadena de conexión identificada en src/ConexionBD.cs utiliza el servidor local DESKTOP-V08UIA0. Por tanto, la ejecución en otro equipo no está garantizada hasta completar una prueba real de despliegue.
+La ejecución en otro equipo no está garantizada mientras no se adapte y valide la conexión a SQL Server.
 
-## 8. Criterios de aceptación
+## 10. Criterios de aceptación
+
 La versión podrá proponerse como estable cuando:
+
 - Los flujos esenciales funcionen según los requisitos acordados.
 - No existan defectos críticos o altos sin resolver.
 - Las pruebas esenciales de seguridad y permisos estén aprobadas.
 - La base de datos se cree y utilice correctamente.
 - La aplicación se ejecute en el entorno objetivo documentado.
 - Los resultados tengan evidencias reproducibles.
-- Las limitaciones estén comunicadas y aceptadas por el equipo.
+- Las limitaciones conocidas estén comunicadas y aceptadas por el equipo.
 
-## 9. Resultado de aceptación
-**Resultado actual: no evaluado.** Este informe no declara la aplicación aprobada porque todavía no se han incorporado resultados de ejecución ni evidencias de aceptación.
+## 11. Resultado de aceptación
+
+**Resultado actual: no evaluado.**
+
+No se declara la versión aprobada ni rechazada: faltan ejecuciones y evidencias para emitir una conclusión de aceptación.
 
 | Responsable | Rol | Aprobación | Fecha |
 |---|---|---|---|
-| Rodrigo Castillo | Backend y base de datos | Pendiente | Pendiente |
-| Andres Martinez | Frontend | Pendiente | Pendiente |
+| Rodrigo Castillo | Backend y base de datos | Pendiente de evaluación | Pendiente |
+| Andres Martinez | Frontend | Pendiente de evaluación | Pendiente |
 
-## 10. Evidencias por adjuntar
+## 12. Evidencias por adjuntar
+
 - [ ] Inicio de sesión exitoso y fallido.
 - [ ] Permisos por rol.
 - [ ] Registro y consulta de paciente.
 - [ ] Registro y consulta de cita.
-- [ ] Disponibilidad y duplicados.
+- [ ] Disponibilidad y prevención de duplicados.
 - [ ] Cancelación o reprogramación.
 - [ ] Pago y consistencia transaccional.
 - [ ] Acceso permitido y denegado al historial.
@@ -120,3 +158,7 @@ La versión podrá proponerse como estable cuando:
 - [ ] Ejecución en otro equipo.
 - [ ] Respaldo y restauración.
 - [ ] Issues y commits de defectos corregidos.
+
+---
+
+**Nota de transparencia:** este documento registra el estado disponible del repositorio al momento de su actualización. Los casos pendientes y bloqueados no se presentan como pruebas realizadas.
