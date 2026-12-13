@@ -42,11 +42,12 @@ El sistema contempla diferentes roles:
 ## Tecnologías
 
 - C#
-- Visual Studio
+- Windows Forms
 - .NET Framework 4.7.2
 - SQL Server
+- ADO.NET
+- Visual Studio
 - SQL Server Management Studio
-- Draw.io
 - GitHub
 
 ## Funcionalidades del sistema
@@ -63,6 +64,8 @@ MedPass contempla los siguientes módulos:
 - Administración de pagos.
 - Gestión de perfiles de usuario.
 
+> La disponibilidad y el alcance efectivo de cada operación deben comprobarse en la versión instalada. Consulta el informe QA para conocer el estado de validación.
+
 ## Estructura del repositorio
 
 ```text
@@ -77,21 +80,21 @@ PR2-2026-MEDPASS/
 │   ├── equipo/
 │   ├── planificacion/
 │   ├── presentaciones/
-│   └── proyecto/
-├── equipo/
+│   ├── proyecto/
+│   ├── APORTES_INDIVIDUALES.md
+│   ├── ENGINEERING_REVIEW.md
+│   ├── MANUAL_TECNICO_DESPLIEGUE.md
+│   ├── MANUAL_USUARIO.md
+│   ├── MEDPASS_Pitch_Defensa.pptx
+│   ├── QA_ACCEPTANCE_REPORT.md
+│   └── VIDEO_COMERCIAL.md
 ├── src/
 │   ├── Presentaciones/
 │   ├── Properties/
 │   ├── Resources/
-│   ├── App.config
 │   ├── ConexionBD.cs
 │   ├── DiseñoReservasMedicas.csproj
-│   ├── DiseñoReservasMedicas.slnx
-│   ├── Program.cs
-│   ├── packages.config
-│   └── README.md
-├── .editorconfig
-├── .gitignore
+│   └── Program.cs
 ├── README.md
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
@@ -103,12 +106,7 @@ PR2-2026-MEDPASS/
 
 La documentación del proyecto se encuentra organizada en la carpeta `docs`.
 
-- `docs/proyecto/` - Informe del proyecto, flujograma y documentación técnica.
-- `docs/planificacion/` - Gantt, planificación y seguimiento del proyecto.
-- `docs/presentaciones/` - Presentación del proyecto.
-- `docs/equipo/` - Integrantes, roles y acuerdos de trabajo.
-
-### Documentación técnica
+### Documentación técnica y del proyecto
 
 - [Visión y alcance](docs/proyecto/vision-y-alcance.md)
 - [Requisitos funcionales y no funcionales](docs/proyecto/requisitos.md)
@@ -116,36 +114,40 @@ La documentación del proyecto se encuentra organizada en la carpeta `docs`.
 - [Modelo de datos](docs/proyecto/modelo-de-datos.md)
 - [Informe del proyecto](docs/proyecto/Informe-Proyecto%20Final%20(1).pdf)
 - [Flujograma](docs/proyecto/flujograma.pdf)
+- [Engineering Review](docs/ENGINEERING_REVIEW.md) - revisión de diseño, código, persistencia y aspectos técnicos pendientes.
 
-### Planificación
+### Manuales e informes
+
+- [Manual de usuario](docs/MANUAL_USUARIO.md) - guía de uso de los módulos y roles.
+- [Manual técnico y de despliegue](docs/MANUAL_TECNICO_DESPLIEGUE.md) - estructura, configuración, base de datos y ejecución.
+- [Informe de QA y aceptación](docs/QA_ACCEPTANCE_REPORT.md) - casos de prueba, resultados y evidencias.
+- [Aportes individuales](docs/APORTES_INDIVIDUALES.md) - responsabilidades y evidencias de contribución.
+
+### Presentación y video comercial
+
+- [Presentación MedPass — Product Pitch & Technical Defense](docs/MEDPASS_Pitch_Defensa.pptx).
+- [Documentación del video comercial](docs/VIDEO_COMERCIAL.md).
+- [Ver video comercial en Google Drive](https://drive.google.com/file/d/1ANCw0W4O4WqaPJGNGkRdzJ05w0_LV89ONS/view?usp=sharing).
+
+### Planificación y equipo
 
 - [Planificación del proyecto](docs/planificacion/planificacion.md)
 - [Cronograma Gantt](docs/planificacion/gantt.pdf)
 - [Seguimiento del proyecto](docs/planificacion/seguimiento.md)
-
-### Equipo de trabajo
-
 - [Integrantes y roles](docs/equipo/integrantes-y-roles.md)
 - [Acuerdos de trabajo](docs/equipo/acuerdos-de-trabajo.md)
 
-### Manuales e informes de la versión RC1
-
-- [Manual de usuario](docs/MANUAL_USUARIO.md) - guía de uso de los módulos y roles.
-- [Manual técnico y de despliegue](docs/MANUAL_TECNICO_DESPLIEGUE.md) - estructura, configuración, base de datos y ejecución.
-- [Informe de QA y aceptación](docs/QA_ACCEPTANCE_REPORT.md) - casos de prueba y estado de validación.
-- [Aportes individuales](docs/APORTES_INDIVIDUALES.md) - resumen de responsabilidades y evidencias de contribución.
-
-**Estado de validación:** los casos del informe QA están pendientes de ejecución y registro de evidencias. La documentación no representa una aprobación de pruebas todavía.
+**Estado de validación:** el informe QA contiene casos pendientes de ejecución y registro de evidencias. Los comentarios de pruebas en GitHub no sustituyen la actualización de los resultados del informe. La documentación no representa una aprobación de pruebas todavía.
 
 ## Requisitos del entorno
 
 Para ejecutar el sistema se requiere:
 
 - Windows.
-- Visual Studio.
+- Visual Studio con soporte para Windows Forms.
 - .NET Framework 4.7.2.
 - Microsoft SQL Server.
-- SQL Server Management Studio.
+- SQL Server Management Studio (SSMS), para preparar y administrar la base de datos.
 
 ## Base de datos
 
@@ -153,50 +155,44 @@ El sistema utiliza SQL Server y una base de datos denominada `BD_ReservasMedicas
 
 La aplicación utiliza ADO.NET para establecer la conexión y realizar operaciones con la base de datos.
 
-La cadena de conexión se encuentra en `src/ConexionBD.cs` y debe corresponder a la instancia de SQL Server del equipo donde se ejecute el proyecto.
+La cadena de conexión se encuentra en `src/ConexionBD.cs` y debe corresponder a la instancia de SQL Server del equipo donde se ejecute el proyecto. La configuración local incluida en el código no es portable automáticamente a otros equipos.
 
-Para más información sobre la preparación de la base de datos, consultar el archivo [database/README.md](database/README.md).
+Para más información sobre la preparación de la base de datos, consultar [database/README.md](database/README.md) y el [script SQL](database/BD_ReservasMedicas.sql).
 
-## Instalación y ejecución
-
-### Requisitos previos
-
-- Windows.
-- Visual Studio con soporte para desarrollo de escritorio con .NET.
-- .NET Framework 4.7.2.
-- Microsoft SQL Server.
-- SQL Server Management Studio (SSMS).
+## Instalación y ejecución desde el código fuente
 
 ### Preparación de la base de datos
 
 1. Abrir SQL Server Management Studio.
 2. Conectarse a una instancia de SQL Server.
-3. Abrir y ejecutar el script `database/BD_ReservasMedicas.sql`.
+3. Revisar y ejecutar el script `database/BD_ReservasMedicas.sql` en un entorno autorizado.
 4. Verificar que se haya creado la base de datos `BD_ReservasMedicas`.
 
 ### Preparación del proyecto
 
 1. Clonar o descargar este repositorio.
-2. Abrir `src/DiseñoReservasMedicas.slnx` con Visual Studio.
+2. Abrir `src/DiseñoReservasMedicas.slnx` con una versión compatible de Visual Studio.
 3. Restaurar los paquetes NuGet del proyecto.
-4. Compilar la solución para comprobar que no existan errores.
+4. Configurar la conexión a la instancia SQL Server correspondiente.
+5. Compilar la solución.
 
 ### Ejecución
 
 1. Verificar que SQL Server esté iniciado y que la base de datos esté disponible.
 2. Ejecutar el proyecto desde Visual Studio mediante la opción **Iniciar**.
 
-**Nota:** Si se utiliza una instancia diferente de SQL Server, será necesario adaptar la cadena de conexión en `src/ConexionBD.cs`.
+**Nota:** Si se utiliza una instancia diferente de SQL Server, será necesario adaptar la configuración de conexión. No publicar credenciales ni contraseñas en el repositorio.
 
 ## Distribución de la Release Candidate
 
 La versión candidata **MedPass v1.0.0-rc.1** está disponible en GitHub Releases.
 
-[Descargar MedPass-RC1.zip](https://github.com/rdizzFn/PR2-2026-MEDPASS/releases/download/v1.0.0-rc.1/MedPass-RC1.zip)
+- [Descargar MedPass-RC1.zip](https://github.com/rdizzFn/PR2-2026-MEDPASS/releases/download/v1.0.0-rc.1/MedPass-RC1.zip)
+- [Consultar la publicación v1.0.0-rc.1](https://github.com/rdizzFn/PR2-2026-MEDPASS/releases/tag/v1.0.0-rc.1)
 
 ### Ejecutar la versión distribuida
 
-1. Descargar el archivo `MedPass-RC1.zip` desde la sección [Releases](https://github.com/rdizzFn/PR2-2026-MEDPASS/releases/tag/v1.0.0-rc.1).
+1. Descargar `MedPass-RC1.zip`.
 2. Extraer el contenido completo del ZIP en una carpeta del equipo. No mover ni eliminar los archivos DLL o de configuración incluidos.
 3. Abrir la carpeta extraída.
 4. Ejecutar `DiseñoReservasMedicas.exe`.
@@ -205,13 +201,19 @@ La versión candidata **MedPass v1.0.0-rc.1** está disponible en GitHub Release
 
 - Equipo con Windows.
 - .NET Framework 4.7.2.
-- La aplicación utiliza SQL Server y la base de datos `BD_ReservasMedicas`; su conexión debe estar configurada para el entorno donde se ejecutará.
+- La aplicación utiliza SQL Server y la base de datos `BD_ReservasMedicas`; la conexión debe estar configurada para el entorno donde se ejecutará.
 - Se debe conservar junto al ejecutable el resto de los archivos incluidos en el paquete.
 
-Esta versión es una **Release Candidate** destinada a pruebas. Aunque el paquete incluye los archivos de la aplicación, todavía está pendiente validar su funcionamiento en otros equipos y entornos.
+Esta versión es una **Release Candidate** destinada a pruebas. Su funcionamiento en otros equipos y entornos todavía requiere validación; la distribución del ejecutable no elimina la dependencia de SQL Server.
 
-## Estado actual
+## Estado actual y próximos pasos
 
-El sistema cuenta con módulos desarrollados en C# Windows Forms y una base de datos implementada en SQL Server.
+El repositorio contiene el código fuente, el script de base de datos, la documentación del proyecto, los manuales, el informe QA, la presentación y el material del video comercial. La versión publicada corresponde a `v1.0.0-rc.1`.
 
-Actualmente se está trabajando en la organización del repositorio, la documentación técnica y la preparación de los archivos necesarios para facilitar su instalación, ejecución y mantenimiento.
+Pendientes de seguimiento:
+
+- Ejecutar los casos de prueba del informe QA y adjuntar evidencias.
+- Actualizar los resultados del QA con estados reales, sin marcar pruebas no ejecutadas como aprobadas.
+- Revisar y cerrar los Issues cuando sus criterios se hayan cumplido.
+- Incorporar capturas reales y actualizadas al manual de usuario.
+- Validar la instalación, configuración de SQL Server y ejecución en un equipo distinto al de desarrollo.
