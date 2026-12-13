@@ -10,4 +10,4 @@ Presentación comercial y demostración del sistema de gestión de reservas méd
 
 ## Video de demostración
 
-(https://drive.google.com/file/d/1ANCw0O4WqaPJGNGkRdzJ05w0_LV89ONS/view?usp=sharing)
+[Ver video comercial de MEDPASS](https://drive.google.com/file/d/1ANCw0O4WqaPJGNGkRdzJ05w0_LV89ONS/view?usp=sharing)
