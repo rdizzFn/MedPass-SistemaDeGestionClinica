@@ -128,6 +128,15 @@ La documentación del proyecto se encuentra organizada en la carpeta `docs`.
 - [Integrantes y roles](docs/equipo/integrantes-y-roles.md)
 - [Acuerdos de trabajo](docs/equipo/acuerdos-de-trabajo.md)
 
+### Manuales e informes de la versión RC1
+
+- [Manual de usuario](docs/MANUAL_USUARIO.md) - guía de uso de los módulos y roles.
+- [Manual técnico y de despliegue](docs/MANUAL_TECNICO_DESPLIEGUE.md) - estructura, configuración, base de datos y ejecución.
+- [Informe de QA y aceptación](docs/QA_ACCEPTANCE_REPORT.md) - casos de prueba y estado de validación.
+- [Aportes individuales](docs/APORTES_INDIVIDUALES.md) - resumen de responsabilidades y evidencias de contribución.
+
+**Estado de validación:** los casos del informe QA están pendientes de ejecución y registro de evidencias. La documentación no representa una aprobación de pruebas todavía.
+
 ## Requisitos del entorno
 
 Para ejecutar el sistema se requiere:
