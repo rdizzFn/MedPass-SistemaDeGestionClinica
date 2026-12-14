@@ -1,4 +1,4 @@
-# MEDPASS - Sistema de Gestión de Reservas Médicas
+# MEDPASS - Sistema de Gestión Clínica
 
 ## Problema
 
